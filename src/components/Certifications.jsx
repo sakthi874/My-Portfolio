@@ -1,32 +1,104 @@
-import './certification.css';
+import { motion } from "framer-motion";
+import "./certification.css";
+
+const CERTIFICATIONS = [
+  {
+    title: "Front End Development (90 Hours)",
+    org: "LeSuccess",
+    details: "HTML5, CSS3, JavaScript ES6, React, Responsive UI/UX Design",
+    icon: "⚛️",
+    pdf: null,
+  },
+  {
+    title: "Figma UI/UX Design",
+    org: "Great Learning",
+    details: "Wireframing & Prototyping",
+    icon: "🎨",
+    pdf: "/certificates/figma.pdf",
+  },
+  {
+    title: "Web Development - HTML",
+    org: "Great Learning",
+    details: "Frontend Fundamentals",
+    icon: "🌐",
+    pdf: "/certificates/basics.pdf",
+  },
+  {
+    title: "Data Analytics Internship (15 Days)",
+    org: "Virudhunagar DSP Office (Offline)",
+    details: "Structured Data Handling & Analytical Workflows",
+    icon: "📊",
+    pdf: "/certificates/data.pdf",
+  },
+  {
+    title: "Computer Office Automation (COA)",
+    org: "Govt. Certification",
+    details: "Office Productivity & Automation Tools",
+    icon: "🖥️",
+    pdf: "/certificates/COA.pdf",
+  },
+  {
+    title: "Typewriting (Lower & Higher)",
+    org: "Govt. Certification",
+    details: "English & Tamil Proficiency",
+    icon: "⌨️",
+    pdf: "/certificates/Typewriting.pdf",
+  },
+];
 
 function Certifications() {
-  const certifications = [
-    { title: "Figma for UI/UX Design", org: "Great Learning", pdf: ["/certificates/figma.pdf"] },
-    { title: "Frontend - HTML", org: "Great Learning", pdf: ["/certificates/basics.pdf"] },
-    { title: "Data Analytics Internship", org: "DSP Office (Offline)", pdf: ["/certificates/data.pdf"] },
-    { title: "Computer Office Automation (COA)", org: "Govt. Certification", pdf: ["/certificates/COA.pdf"] },
-    { title: "Type Writing (Lower & Higher)", org: "Govt. Certification", pdf: ["/certificates/Typewriting.pdf"] },
-    { title: "Frontend development (HTML, CSS, JS, React)", org: "LeSucess", pdf: ["/certificates/Frontend.pdf"] },
-  ];
   return (
-    <section id="certifications">
-      <h2>Certifications</h2>
-      <p className="subtitle">
-        Here are the certifications I earned while expanding my skills and knowledge.
-      </p>
+    <section id="certifications" className="portfolio-section certifications-section">
+      <motion.div
+        className="section-header"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.55 }}
+      >
+        <span className="section-eyebrow">Verified Learning</span>
+        <h2 className="section-title">
+          Certifications &amp; <span>Credentials</span>
+        </h2>
+        <p className="section-subtitle">
+          Formal training, government certifications, and intensive coursework earned
+          while growing across frontend engineering, UI/UX, and analytics.
+        </p>
+      </motion.div>
 
       <div className="cert-grid">
-        {certifications.map((cert) => (
-          <div className="cert-card" key={cert.title}>
+        {CERTIFICATIONS.map((cert, idx) => (
+          <motion.article
+            className="cert-card glass-card scroll-reveal-card"
+            key={cert.title}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: idx * 0.07 }}
+            whileHover={{ y: -6 }}
+          >
+            <div className="cert-icon-wrap" aria-hidden="true">
+              {cert.icon}
+            </div>
             <h3>{cert.title}</h3>
-            <p>{cert.org}</p>
-            {cert.pdf.map((file, i) => (
-              <a key={i} href={file} target="_blank" rel="noopener noreferrer">
-                <button className="certificate-btn">View Certificate</button>
-              </a>
-            ))}
-          </div>
+            <p className="cert-org">{cert.org}</p>
+            <p className="cert-details">{cert.details}</p>
+
+            <div className="cert-action">
+              {cert.pdf ? (
+                <a
+                  href={cert.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="certificate-btn"
+                >
+                  View Certificate <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span className="cert-verified-pill">✓ 90 Hours Completed</span>
+              )}
+            </div>
+          </motion.article>
         ))}
       </div>
     </section>
